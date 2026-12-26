@@ -119,17 +119,18 @@ function answer(choice,button,timeout=false){
  const q=levelInfo[activeLevel].questions[currentGame],correct=q[2],buttons=[...$('answer-options').children];
  buttons.forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});
  const fb=$('feedback');
- // Fiecare joc terminat aduce +10 puncte; greșelile consecutive pot genera penalizări.
- state.score+=10;sessionScore+=10;
- state.history.unshift({label:`Joc completat (${levelInfo[activeLevel].label}) · ${choice===correct?'răspuns corect':'răspuns greșit'}`,delta:10,date:new Date().toLocaleDateString('ro-RO')});
+ // Conform descrierii: răspuns corect +3 puncte, răspuns greșit −2 puncte.
+ const points = choice===correct ? 3 : -2;
+  state.score+=points;sessionScore+=points;
+ state.history.unshift({label:`Joc completat (${levelInfo[activeLevel].label}) · ${choice===correct?'răspuns corect':'răspuns greșit'}`,delta:points,date:new Date().toLocaleDateString('ro-RO')});
  if(choice===correct){
    wrongStreak=0;
-   fb.textContent='Joc completat! +10 puncte · Răspuns corect';fb.className='feedback good';
+   fb.textContent='Răspuns corect! +3 puncte';fb.className='feedback good';
    if(button)button.classList.add('correct');
  }else{
    wrongStreak++;fb.className='feedback bad';
    if(button)button.classList.add('wrong');
-   fb.textContent=timeout?'Timp expirat! Joc completat, +10 puncte. Răspuns corect: '+correct:'Greșit! Joc completat, +10 puncte. Răspuns corect: '+correct;
+   fb.textContent=timeout?'Timp expirat! Răspuns greșit, −2 puncte. Răspuns corect: '+correct:'Greșit! Răspuns greșit, −2 puncte. Răspuns corect: '+correct;
    if(wrongStreak>=3){state.score-=10;sessionScore-=10;wrongStreak=0;state.history.unshift({label:'Penalizare pentru 3 greșeli consecutive',delta:-10,date:new Date().toLocaleDateString('ro-RO')});fb.textContent+=' Penalizare: −10 puncte.';fb.className='feedback penalty'}
  }
  state.history=state.history.slice(0,30);state.gamesCompleted[activeLevel].push(currentGame+1);saveState();
