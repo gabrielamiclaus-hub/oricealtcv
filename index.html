@@ -1,65 +1,84 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learn for today – Articolele în germană</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7c3aed">
+  <title>DeutschStart – Învață germană A1</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Antet site -->
-    <header class="topbar">
-        <a class="topbar__brand" href="index.html">Learn for today</a>
-        <div class="score" aria-label="Scor">
-            <svg class="score__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
-            <span id="scor">0</span> / 100 p
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DeutschStart pagina principală"><span class="brand-mark">D</span> DeutschStart</a>
+    <div class="top-score"><span>✦</span><strong id="header-score">0</strong><small>puncte</small></div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigare principală">
+      <button class="nav-item active" data-view="lessons"><span>▦</span> Lecții</button>
+      <button class="nav-item" data-view="challenge"><span>⚡</span> Provocări</button>
+      <button class="nav-item" data-view="profile"><span>♙</span> Profil</button>
+      <button class="nav-item" data-view="leaderboard"><span>♜</span> Clasament</button>
+      <div class="sidebar-note"><span class="note-icon">✿</span><b>Pas cu pas spre A1!</b><small>Învață puțin în fiecare zi.</small></div>
+    </aside>
+
+    <main id="main-content">
+      <section class="view active" id="view-lessons">
+        <div class="welcome-row">
+          <div><p class="eyebrow">BINE AI VENIT LA DEUTSCHSTART</p><h1>Învață germană <span>pas cu pas.</span></h1>
+          <p class="subheading">Lecții simple și jocuri distractive, toate la nivelul A1.</p></div>
+          <div class="welcome-art" aria-hidden="true">🇩🇪<span>Hallo!</span></div>
         </div>
-    </header>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon lavender">▣</div><div><small>Progres lecții</small><strong id="lesson-progress">0 / 100</strong></div></article>
+          <article class="stat-card"><div class="stat-icon lilac">✦</div><div><small>Scor total</small><strong id="lesson-score">0 p</strong></div></article>
+          <article class="stat-card"><div class="stat-icon pink">♧</div><div><small>Jocuri completate</small><strong id="games-done">0</strong></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">TRASEUL TĂU A1</p><h2>Lecții</h2></div><span class="pill">100 lecții</span></div>
+        <div class="chapter-grid" id="lesson-grid"></div>
+        <div class="theory-panel">
+          <div><p class="eyebrow">TEORIE ȘI HELP</p><h2>Un mic ajutor pentru germană</h2><p>În germană, substantivele au articol: <b>der</b> (masculin), <b>die</b> (feminin), <b>das</b> (neutru). Învață articolul împreună cu substantivul.</p></div>
+          <div class="theory-examples"><span><b>der</b> Mann</span><span><b>die</b> Frau</span><span><b>das</b> Haus</span></div>
+        </div>
+      </section>
 
-    <main id="learn-for-today">
-        <!-- Pagina de start -->
-        <section id="pagina-start" class="hero">
-            <svg class="mascot" viewBox="0 0 120 110" role="img" aria-label="Mascota">
-                <ellipse cx="60" cy="100" rx="34" ry="7" fill="#344054" opacity=".12"/>
-                <path d="M60 8c28 0 48 22 48 52 0 26-18 40-48 40S12 86 12 60C12 30 32 8 60 8z" fill="#C9A7F5" stroke="#344054" stroke-width="3"/>
-                <circle cx="44" cy="52" r="7" fill="#fff" stroke="#344054" stroke-width="2.5"/><circle cx="76" cy="52" r="7" fill="#fff" stroke="#344054" stroke-width="2.5"/>
-                <circle cx="46" cy="53" r="3" fill="#344054"/><circle cx="74" cy="53" r="3" fill="#344054"/>
-                <path d="M48 72q12 11 24 0" fill="none" stroke="#344054" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-            <h1>Der, die sau das?</h1>
-            <p class="intro">Alege articolul potrivit pentru fiecare substantiv german. Primești 10 puncte pentru fiecare răspuns corect. Ai 15 secunde pentru fiecare întrebare.</p>
-            <button id="start" class="btn">START</button>
-        </section>
+      <section class="view" id="view-challenge">
+        <div class="page-heading"><p class="eyebrow">JOACĂ ȘI ÎNVAȚĂ</p><h1>Provocări <span>A1</span></h1><p class="subheading">Alege dificultatea. Fiecare joc completat aduce 10 puncte; la 3 greșeli consecutive se scad 10 puncte.</p></div>
+        <div class="difficulty-grid">
+          <button class="difficulty-card easy" data-level="easy"><span class="difficulty-symbol">☘</span><b>Ușor</b><small>Vocabular și articole</small><span class="game-count">20 jocuri · 15 sec/joc</span><span class="card-action">Începe →</span></button>
+          <button class="difficulty-card medium" data-level="medium"><span class="difficulty-symbol">✦</span><b>Mediu</b><small>Verbe și propoziții simple</small><span class="game-count">20 jocuri · 20 sec/joc</span><span class="card-action">Începe →</span></button>
+          <button class="difficulty-card hard" data-level="hard"><span class="difficulty-symbol">♜</span><b>Avansat A1</b><small>Exerciții mixte A1</small><span class="game-count">20 jocuri · 30 sec/joc</span><span class="card-action">Începe →</span></button>
+        </div>
+        <div id="quiz-panel" class="quiz-panel hidden">
+          <div class="quiz-top"><button class="text-button" id="exit-quiz">← Înapoi</button><span class="pill" id="quiz-level">Ușor</span><span class="timer"><span>◷</span> <b id="timer">15</b> sec</span></div>
+          <div class="progress-track"><div id="quiz-progress" class="progress-fill"></div></div>
+          <p class="question-meta" id="question-meta">Jocul 1 din 20</p>
+          <h2 id="question-text">Întrebarea va apărea aici</h2>
+          <div id="answer-options" class="answer-options"></div>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+          <div class="quiz-footer"><span>Scor: <b id="quiz-score">0</b> p</span><span>Greșeli consecutive: <b id="streak">0</b>/3</span><button class="primary-button hidden" id="next-question">Următorul joc →</button></div>
+        </div>
+        <div id="quiz-result" class="quiz-result hidden"><div class="result-symbol">✦</div><p class="eyebrow">PROVOCARE TERMINATĂ</p><h2 id="result-title">Bravo!</h2><p id="result-summary"></p><button class="primary-button" id="back-challenges">Alege altă provocare</button></div>
+      </section>
 
-        <!-- Quiz -->
-        <section id="quiz" class="card" hidden>
-            <div class="timer" aria-live="polite">
-                <span class="timer__label">Timp rămas:</span>
-                <span id="cronometru" class="timer__value">15</span>
-                <span class="timer__unit">sec</span>
-            </div>
-            <div class="progress" role="progressbar" aria-label="Progres" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div class="progress__bar" id="progres"></div>
-            </div>
-            <p id="numar-intrebare" class="question-count">Întrebarea 1 din 10</p>
-            <h2 id="intrebare"></h2>
-            <div id="variante" class="options"></div>
-            <p id="feedback" class="feedback" role="status"></p>
-            <button id="urmator" class="btn next-btn" hidden>Următoarea întrebare</button>
-        </section>
+      <section class="view" id="view-profile">
+        <div class="page-heading"><p class="eyebrow">SPAȚIUL TĂU</p><h1>Profilul <span>meu</span></h1><p class="subheading">Personalizează profilul și urmărește progresul tău A1.</p></div>
+        <article class="profile-card">
+          <div class="avatar" id="avatar-preview">🌷</div>
+          <div class="profile-fields"><label for="username">Nume de utilizator</label><input id="username" maxlength="24" placeholder="De exemplu: DeutschStar"><label for="avatar-choice">Alege un avatar</label><select id="avatar-choice"><option>🌷</option><option>🦊</option><option>🐼</option><option>🐸</option><option>⭐</option><option>🦋</option></select><button class="primary-button" id="save-profile">Salvează profilul</button><p id="profile-feedback" class="small-feedback"></p></div>
+        </article>
+        <div class="stats-grid profile-stats"><article class="stat-card"><div class="stat-icon lavender">✦</div><div><small>Punctaj total</small><strong id="profile-score">0 p</strong></div></article><article class="stat-card"><div class="stat-icon lilac">▣</div><div><small>Lecții terminate</small><strong id="profile-lessons">0</strong></div></article><article class="stat-card"><div class="stat-icon pink">⚡</div><div><small>Jocuri terminate</small><strong id="profile-games">0</strong></div></article></div>
+        <div class="theory-panel"><div><p class="eyebrow">PRIETENI</p><h2>Competiția cu prietenii</h2><p>În această versiune, clasamentul este local pe dispozitiv. Pentru prieteni reali pe mai multe dispozitive va fi necesară o bază de date online.</p></div></div>
+      </section>
 
-        <!-- Rezultat final -->
-        <section id="rezultat" class="card" hidden>
-            <h2>Quiz terminat!</h2>
-            <p class="final" id="scor-final"></p>
-            <button id="restart" class="btn">Joacă din nou</button>
-        </section>
+      <section class="view" id="view-leaderboard">
+        <div class="page-heading"><p class="eyebrow">MOTIVAȚIE</p><h1>Clasament <span>local</span></h1><p class="subheading">Istoricul punctajului salvat pe acest dispozitiv.</p></div>
+        <div class="leaderboard-card"><div class="leaderboard-head"><span>Utilizator</span><span>Puncte</span></div><div id="leaderboard-list"></div></div>
+        <div class="history-card"><div class="section-heading"><div><p class="eyebrow">ACTIVITATE</p><h2>Istoricul scorurilor</h2></div><button class="text-button" id="clear-history">Șterge istoricul</button></div><div id="score-history"><p class="empty-state">Încă nu ai terminat niciun joc.</p></div></div>
+      </section>
     </main>
-
-    <footer class="footer">Învață ceva nou în fiecare zi.</footer>
-    <script src="script.js"></script>
+  </div>
+  <footer>DeutschStart · Învață ceva nou în fiecare zi · Nivel A1</footer>
+  <script src="script.js"></script>
 </body>
 </html>
